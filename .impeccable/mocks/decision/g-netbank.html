@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Net Banking Summary sketch</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&display=swap">
+<style>
+*{box-sizing:border-box;margin:0}
+body{width:1440px;height:900px;overflow:hidden;background:#f2f5f9;color:#1b2733;font:400 14px/1.5 "Noto Sans",sans-serif}
+.bar{background:#0b3a6e;color:#fff;height:60px;display:flex;align-items:center;gap:30px;padding:0 36px}
+.bar b{font:700 19px "Noto Sans"}.bar span{color:#b6c9e3}.bar .on{color:#fff;border-bottom:3px solid #e67e00;padding:18px 0 15px}
+.bar .r{margin-left:auto;color:#b6c9e3}
+.wrap{padding:24px 36px}
+.q{display:flex;gap:10px;margin-bottom:20px}.q div{height:42px;background:#fff;border:1px solid #c5d0de;border-radius:4px;padding:10px 14px}.q .in{flex:1}.q .go{background:#e67e00;color:#fff;font-weight:600;border-color:#e67e00}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:20px}
+.tile{background:#fff;border:1px solid #d7dfea;border-radius:4px;padding:14px 18px}.tile small{color:#5b6b7d;display:block}.tile b{font:700 28px "Noto Sans"}
+.main{display:grid;grid-template-columns:1fr 380px;gap:20px}
+.panel{background:#fff;border:1px solid #d7dfea;border-radius:4px}
+.panel h2{font:600 15px "Noto Sans";padding:12px 16px;border-bottom:1px solid #d7dfea}
+table{width:100%;border-collapse:collapse}th{text-align:left;color:#5b6b7d;font-weight:600;font-size:12px;padding:10px 16px;background:#f7f9fc}
+td{padding:12px 16px;border-top:1px solid #e6ecf3}tr.on td{background:#eaf1fb}
+.chip{font-size:12px;font-weight:600;border-radius:3px;padding:2px 8px;background:#e8edf3;color:#3b4a5b}.chip.v{background:#dcf2e4;color:#14532d}
+.d{padding:16px}.d h3{font:700 18px "Noto Sans"}.d .l{display:flex;justify-content:space-between;padding:9px 0;border-top:1px solid #e6ecf3}.d .l span:first-child{color:#5b6b7d}
+.btn{display:block;text-align:center;background:#0b3a6e;color:#fff;font-weight:600;padding:11px;border-radius:4px;margin-top:14px}
+</style></head><body>
+<div class="bar"><b>Supplier Search</b><span class="on">Search</span><span>Saved searches</span><span>Reference data</span><span class="r">Model online · NABL live</span></div>
+<div class="wrap"><div class="q"><div class="in">metal casing in Vadodara</div><div>This city and nearby</div><div class="go">Search</div></div>
+<div class="tiles"><div class="tile"><small>Suppliers found</small><b>6</b></div><div class="tile"><small>Verified certificates</small><b>1</b></div><div class="tile"><small>Claimed only</small><b>1</b></div><div class="tile"><small>No certificate found</small><b>4</b></div></div>
+<div class="main"><div class="panel"><h2>Suppliers ranked by score</h2><table><tr><th>Rank</th><th>Supplier</th><th>City</th><th>Certificates</th><th>Score</th></tr>
+<tr class="on"><td>1</td><td><b>Vala Industries</b></td><td>Vadodara</td><td><span class="chip">ISO 14001 · Claimed</span></td><td><b>67</b></td></tr>
+<tr><td>2</td><td><b>Vinrox Technologies Pvt Ltd</b></td><td>Vadodara</td><td>None found</td><td><b>60</b></td></tr>
+<tr><td>3</td><td><b>Labtech System Pvt Ltd</b></td><td>Vadodara</td><td><span class="chip v">NABL · Verified</span></td><td><b>58</b></td></tr>
+<tr><td>4</td><td><b>Shree Cast Engineering</b></td><td>Makarpura</td><td>None found</td><td><b>52</b></td></tr></table></div>
+<div class="panel"><h2>Vala Industries</h2><div class="d"><h3>Recommended: contact first</h3>
+<div class="l"><span>Score</span><b>67 / 100</b></div><div class="l"><span>ISO 14001</span><span>Claimed</span></div><div class="l"><span>Location</span><span>Vadodara</span></div><div class="l"><span>Price, capacity</span><span>Unknown</span></div>
+<div class="btn">Copy quotation request</div></div></div></div></div>
+</body></html>

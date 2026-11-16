@@ -1,0 +1,120 @@
+{
+  "query": "steel rods / TMT bars in Vadodara",
+  "evidence": "Indexed mentions, not verified certificates",
+  "leads": [
+    {
+      "name": "Steellines",
+      "city": "Vadodara",
+      "sources": [
+        {
+          "platform": "IndiaMART",
+          "url": "https://www.indiamart.com/steellines/profile.html",
+          "certification_hints": [
+            "ISO 9001:2008"
+          ]
+        },
+        {
+          "platform": "IndiaMART",
+          "url": "https://www.indiamart.com/steellines/ss-bars.html",
+          "certification_hints": []
+        },
+        {
+          "platform": "IndiaMART",
+          "url": "https://www.indiamart.com/steellines/ss-rod.html",
+          "certification_hints": []
+        }
+      ]
+    },
+    {
+      "name": "Nakoda Steel",
+      "city": "Vadodara",
+      "sources": [
+        {
+          "platform": "ExportersIndia",
+          "url": "https://www.exportersindia.com/nakoda-steel/about-us.htm",
+          "certification_hints": [
+            "ISO 9001:2008"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bhagwati Enterprise",
+      "city": "Vadodara",
+      "sources": [
+        {
+          "platform": "TradeIndia",
+          "url": "https://www.tradeindia.com/bhagwati-enterprise-3194097/",
+          "certification_hints": [
+            "ISO 9001:2015"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Apex Steel Co",
+      "city": "Vadodara",
+      "sources": [
+        {
+          "platform": "TradeIndia",
+          "url": "https://www.tradeindia.com/apex-steel-co-8275806/",
+          "certification_hints": []
+        },
+        {
+          "platform": "TradeIndia",
+          "url": "https://www.tradeindia.com/products/ms-alloy-rod-bar-c2276435.html",
+          "certification_hints": []
+        }
+      ]
+    },
+    {
+      "name": "Bhagwati Enterprise Gujarat",
+      "city": "Vadodara",
+      "sources": [
+        {
+          "platform": "ExportersIndia",
+          "url": "https://www.exportersindia.com/bhagwati-enterprise-gujarat/steel-rods.htm",
+          "certification_hints": []
+        },
+        {
+          "platform": "ExportersIndia",
+          "url": "https://www.exportersindia.com/bhagwati-enterprise-gujarat/round-bars.htm",
+          "certification_hints": []
+        }
+      ]
+    },
+    {
+      "name": "Wel-tech Industries",
+      "city": "Vadodara",
+      "sources": [
+        {
+          "platform": "TradeIndia",
+          "url": "https://www.tradeindia.com/products/carbon-steel-rods-3473611.html",
+          "certification_hints": []
+        }
+      ]
+    },
+    {
+      "name": "Jaydwarkesh Steel Industries",
+      "city": "Vadodara",
+      "sources": [
+        {
+          "platform": "IndiaMART",
+          "url": "https://www.indiamart.com/jaydwarkesh-steel-industries/",
+          "certification_hints": []
+        }
+      ]
+    },
+    {
+      "name": "Kamlesh Steel Products",
+      "city": "Vadodara",
+      "sources": [
+        {
+          "platform": "TradeIndia",
+          "url": "https://www.tradeindia.com/products/steel-rods-9306687.html",
+          "certification_hints": []
+        }
+      ]
+    }
+  ]
+}

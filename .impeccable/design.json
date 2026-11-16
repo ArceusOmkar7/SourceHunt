@@ -1,0 +1,227 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-04T18:39:02.645252+00:00",
+  "title": "Design System: Supplier Search",
+  "extensions": {
+    "colorMeta": {
+      "primary": {
+        "role": "primary",
+        "displayName": "Primary"
+      },
+      "primary-deep": {
+        "role": "primary",
+        "displayName": "Primary Deep"
+      },
+      "ground": {
+        "role": "neutral",
+        "displayName": "Ground"
+      },
+      "panel": {
+        "role": "neutral",
+        "displayName": "Panel"
+      },
+      "panel-soft": {
+        "role": "neutral",
+        "displayName": "Panel Soft"
+      },
+      "hairline": {
+        "role": "neutral",
+        "displayName": "Hairline"
+      },
+      "divider": {
+        "role": "neutral",
+        "displayName": "Divider"
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink"
+      },
+      "muted-ink": {
+        "role": "neutral",
+        "displayName": "Muted Ink"
+      },
+      "field-border": {
+        "role": "neutral",
+        "displayName": "Field Border"
+      },
+      "selection": {
+        "role": "neutral",
+        "displayName": "Selection"
+      },
+      "verified-wash": {
+        "role": "neutral",
+        "displayName": "Verified Wash"
+      },
+      "verified-ink": {
+        "role": "neutral",
+        "displayName": "Verified Ink"
+      },
+      "information-wash": {
+        "role": "neutral",
+        "displayName": "Information Wash"
+      },
+      "information-ink": {
+        "role": "neutral",
+        "displayName": "Information Ink"
+      },
+      "neutral-wash": {
+        "role": "neutral",
+        "displayName": "Neutral Wash"
+      },
+      "neutral-ink": {
+        "role": "neutral",
+        "displayName": "Neutral Ink"
+      },
+      "attention-wash": {
+        "role": "neutral",
+        "displayName": "Attention Wash"
+      },
+      "attention-ink": {
+        "role": "neutral",
+        "displayName": "Attention Ink"
+      },
+      "attention-border": {
+        "role": "neutral",
+        "displayName": "Attention Border"
+      },
+      "problem-wash": {
+        "role": "neutral",
+        "displayName": "Problem Wash"
+      },
+      "problem-ink": {
+        "role": "neutral",
+        "displayName": "Problem Ink"
+      },
+      "problem-border": {
+        "role": "neutral",
+        "displayName": "Problem Border"
+      }
+    },
+    "typographyMeta": {
+      "headline": {
+        "displayName": "Page headline",
+        "purpose": "Main screen title; 25px below 1050px."
+      },
+      "body": {
+        "displayName": "System sans body",
+        "purpose": "Segoe UI system stack for prose and supplier data, with tabular numerals."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "state-transition",
+        "value": "0.15s cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Button and filter background/border feedback."
+      },
+      {
+        "name": "recommendation-settle",
+        "value": "0.28s cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Recommendation fades in from translateY(6px)."
+      },
+      {
+        "name": "active-step",
+        "value": "1.4s ease-in-out infinite",
+        "purpose": "Active progress marker pulses to opacity 0.5 at midpoint; disabled by reduced-motion preference."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "map-sidebar-split-min",
+        "value": "1200px"
+      },
+      {
+        "name": "map-sidebar-stack-max",
+        "value": "1199px"
+      },
+      {
+        "name": "recommendation-stack-max",
+        "value": "1199px"
+      },
+      {
+        "name": "compact-rail-max",
+        "value": "1050px"
+      },
+      {
+        "name": "supplier-row-stack-max",
+        "value": "759px"
+      },
+      {
+        "name": "rail-to-header-max",
+        "value": "700px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary action",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Forest-green action with hover, press, focus, and disabled states.",
+      "html": "<div class=\"preview\"><button class=\"btn btn-primary\">Search suppliers</button></div>",
+      "css": ".preview { font-family:\"Segoe UI\",system-ui,-apple-system,\"Helvetica Neue\",Arial,sans-serif; color:var(--ink, #1f302c); font-size:15px; line-height:1.5; } .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 40px; padding: 0px 18px; border-radius: var(--r-s, 7px); border: 1px solid var(--line, #dfe6e3); background: var(--panel, #ffffff); color: var(--navy, #176b60); font-weight: 600; font-size: 14.5px; text-decoration: none; cursor: pointer; white-space: nowrap; transition: background-color 0.15s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)), border-color 0.15s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)); }\n.btn:hover:not(:disabled) { background: rgb(238, 244, 240); border-color: var(--navy, #176b60); }\n.btn:active:not(:disabled) { transform: translateY(1px); }\n.btn:disabled { opacity: 0.55; cursor: not-allowed; }\n.btn-primary { background: var(--amber, #176b60); border-color: var(--amber, #176b60); color: var(--amber-ink, #ffffff); }\n.btn-primary:hover:not(:disabled) { background: var(--amber-deep, #115348); border-color: var(--amber-deep, #115348); }\n.btn-small { height: 34px; padding: 0px 12px; font-size: 13.5px; }:focus-visible { outline:3px solid var(--navy, #176b60); outline-offset:2px; }"
+    },
+    {
+      "name": "Labeled input",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "Separate required product and location fields with visible labels and green focus.",
+      "html": "<div class=\"preview\"><div class=\"field\"><label for=\"ds-product\">Product</label><input id=\"ds-product\" required placeholder=\"Steel rods\"></div><div class=\"field\"><label for=\"ds-location\">Location</label><input id=\"ds-location\" type=\"search\" required placeholder=\"City, e.g. Vadodara\"></div></div>",
+      "css": ".preview { font-family:\"Segoe UI\",system-ui,-apple-system,\"Helvetica Neue\",Arial,sans-serif; color:var(--ink, #1f302c); font-size:15px; line-height:1.5; } .field { display: flex; flex-direction: column; gap: 6px; min-width: 0px; }\n.field label { font-size: 13px; font-weight: 600; color: var(--ink-2, #586c65); }\n.field input, .field select, .field textarea { height: 44px; width: 100%; padding: 0px 12px; background: rgb(255, 255, 255); border: 1px solid var(--field, #cbd6d0); border-radius: var(--r-s, 7px); font-size: 13px; }\n.field input::placeholder { color: rgb(102, 119, 138); }\n.field input:focus, .field select:focus { border-color: var(--navy, #176b60); } input {font-family:inherit;box-sizing:border-box;} :focus-visible { outline:3px solid var(--navy, #176b60); outline-offset:2px; }"
+    },
+    {
+      "name": "Section navigation",
+      "kind": "nav",
+      "description": "White-rail links with a pale green current state.",
+      "html": "<nav class=\"preview tabs\" aria-label=\"Sections\"><a href=\"#\" aria-current=\"page\">Discover suppliers</a><a href=\"#saved\">Saved searches</a><a href=\"#data\">Data sources</a></nav>",
+      "css": ".preview { font-family:\"Segoe UI\",system-ui,-apple-system,\"Helvetica Neue\",Arial,sans-serif; color:var(--ink, #1f302c); font-size:15px; line-height:1.5; } .tabs { display: flex; flex-direction: column; gap: 7px; }\n.tabs a { display: flex; align-items: center; gap: 12px; padding: 13px 15px; border-radius: 8px; color: var(--ink-2, #586c65); text-decoration: none; font-size: 13px; font-weight: 500; }\n.tabs a:hover { background: var(--panel-2, #f6f8f7); color: var(--navy, #176b60); }\n.tabs a[aria-current=\"page\"] { color: rgb(18, 91, 77); background: rgb(232, 243, 237); font-weight: 600; }\n.tabs { flex-direction: row; margin-top: 20px; gap: 4px; overflow-x: auto; }\n.tabs a { padding: 11px 9px; font-size: 11px; white-space: nowrap; border-radius: 7px 7px 0px 0px; gap: 6px; }:focus-visible { outline:3px solid var(--navy, #176b60); outline-offset:2px; }"
+    },
+    {
+      "name": "Verified certificate",
+      "kind": "chip",
+      "refersTo": "status-chip-verified",
+      "description": "Written status and decorative circular evidence ladder.",
+      "html": "<div class=\"preview\"><span class=\"chip tone-ok\"><span class=\"chip-std\">ISO 9001:2015</span><span><span class=\"ladder\" aria-hidden=\"true\"><i class=\"on\"></i><i class=\"on\"></i><i class=\"on\"></i></span>Verified</span></span></div>",
+      "css": ".preview { font-family:\"Segoe UI\",system-ui,-apple-system,\"Helvetica Neue\",Arial,sans-serif; color:var(--ink, #1f302c); font-size:15px; line-height:1.5; } .chip { display: inline-flex; align-items: stretch; border-radius: var(--r-s, 7px); font-size: 12.5px; font-weight: 600; line-height: 1.3; overflow: hidden; max-width: 100%; background: var(--neutral, #e8edf3); color: var(--neutral-ink, #38475a); }\n.chip > span { display: inline-flex; align-items: center; gap: 7px; padding: 3px 9px; white-space: nowrap; }\n.chip-std { background: rgba(255, 255, 255, 0.6); border-right: 1px solid rgba(27, 39, 51, 0.18); }\n.chip.tone-ok { background: var(--ok, #dcf2e4); color: var(--ok-ink, #14532d); }\n.ladder { display: inline-flex; gap: 3px; }\n.ladder i { width: 6px; height: 6px; border-radius: 50%; border: 1.5px solid; display: block; }\n.ladder i.on { background: currentcolor; }\n.chip { flex-wrap:wrap; overflow:visible; }\n.chip > span { white-space:normal; overflow-wrap:anywhere; }"
+    },
+    {
+      "name": "Selected supplier map",
+      "kind": "custom",
+      "description": "Map above detail in a 340px desktop sidebar; selection updates the iframe. Published location and Maps search have distinct labels.",
+      "html": "<section class=\"map-preview\"><header>Supplier location <small>Zoomed view</small></header><div class=\"map-head\"><strong>Selected supplier</strong><span>Maps search</span></div><div class=\"map-placeholder\">Map updates when a supplier is selected</div><footer>An exact pin wasn’t published. This is a business/address search; confirm the location before visiting.</footer></section>",
+      "css": ".map-preview{font-family:\"Segoe UI\",system-ui,sans-serif;background:var(--panel,#fff);color:var(--ink,#1f302c);border:1px solid var(--line,#dfe6e3);border-radius:12px;overflow:hidden;max-width:340px}.map-preview header{padding:15px 18px;font-size:15px;font-weight:700;border-bottom:1px solid var(--line,#dfe6e3)}.map-preview small{font-size:11px;color:var(--ink-2,#586c65);font-weight:400}.map-head{padding:16px 18px;font-size:14px}.map-head span{display:block;width:fit-content;margin-top:8px;padding:3px 7px;font-size:10px;background:var(--panel-2,#f6f8f7);border-radius:4px;color:var(--ink-2,#586c65)}.map-placeholder{display:grid;place-items:center;height:320px;background:var(--panel-2,#f6f8f7);font-size:12px;color:var(--ink-2,#586c65);padding:0 18px;text-align:center}.map-preview footer{padding:16px 18px;font-size:11px;line-height:1.7;color:var(--ink-2,#586c65)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Supplier Research Workspace",
+    "overview": "A clear research workspace that takes a buyer from product search to direct seller contact. White navigation, a pale green-gray work area, forest-green actions, and restrained rounded panels make the sourcing process readable. The Segoe UI system stack provides one consistent voice for navigation, prose, and supplier data.\n\nEvidence stays close to the decision: certificate labels, source links, check dates, and score reasons sit beside supplier details. The interface uses flat surfaces and standard controls, with a precise outline cube as the brand mark.",
+    "keyCharacteristics": [
+      "White navigation rail and green-gray ground.",
+      "Forest-green actions and selected states.",
+      "System sans typography with tabular numerals.",
+      "Flat, hairline-bordered panels and restrained rounding.",
+      "Certificate status expressed in words as well as color."
+    ],
+    "rules": [
+      {
+        "name": "The Words-First Rule",
+        "body": "Every certificate status carries a readable label; color and the dot ladder support that label.",
+        "section": "colors"
+      }
+    ],
+    "dos": [
+      "Do use the actual green primary token for actions and focus.",
+      "Do keep evidence, source, date, and uncertainty beside the supplier claim.",
+      "Do preserve wrapping for long supplier names, domains, and certificate labels.",
+      "Do use native fields, visible keyboard focus, and semantic tabs.",
+      "Do show real saved searches and clear empty states."
+    ],
+    "donts": [
+      "Don't restore the old dark blue rail or blue action palette.",
+      "Don't use status color without a text label.",
+      "Don't add shadows, gradients, or glass to the flat workspace.",
+      "Don't invent supplier records or treat missing evidence as a failed certificate.",
+      "Don't present a manual IAF lookup as an automated verification."
+    ]
+  }
+}

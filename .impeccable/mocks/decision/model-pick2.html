@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Pathology Report sketch</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+*{box-sizing:border-box;margin:0}
+body{width:1440px;height:900px;overflow:hidden;background:#e9eef1;color:#1d2733;font:400 14px/1.5 Figtree,sans-serif;display:flex;justify-content:center}
+.page{width:1080px;background:#fff;border-left:1px solid #cfd8de;border-right:1px solid #cfd8de}
+.head{background:#0e5a6b;color:#fff;padding:18px 36px;display:flex;justify-content:space-between;align-items:center}
+.head b{font:700 22px Figtree}.head span{color:#b9dde5}
+.q{display:flex;gap:10px;padding:14px 36px;background:#f3f7f8;border-bottom:1px solid #cfd8de}
+.q div{height:36px;border:1px solid #9fb2bb;background:#fff;padding:7px 12px;border-radius:4px}.q .in{flex:1}
+.q .go{background:#0e5a6b;color:#fff;border-color:#0e5a6b;font-weight:600}
+.sum{display:grid;grid-template-columns:repeat(4,1fr);gap:0;padding:18px 36px;border-bottom:2px solid #1d2733}
+.sum small{display:block;color:#5d6b76;font-size:12px;text-transform:uppercase;letter-spacing:.06em}.sum b{font-size:16px}
+h2{font:700 20px Figtree;padding:18px 36px 8px}
+table{width:calc(100% - 72px);margin:0 36px;border-collapse:collapse}
+th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:#5d6b76;padding:8px 10px;border-bottom:2px solid #1d2733}
+td{padding:11px 10px;border-bottom:1px solid #dde4e8;vertical-align:top}
+td small{display:block;color:#5d6b76}
+.fl{font-weight:700;border-radius:3px;padding:2px 9px;display:inline-block}
+.ok{background:#dff1e6;color:#14532d}.cl{background:#fdf0c9;color:#6a4a00}.bad{background:#fbe1dd;color:#9a1d12}.na{background:#e9eef1;color:#44525d}
+.note{margin:20px 36px;border:1px solid #9fb2bb;background:#f3f7f8;padding:14px 18px;border-radius:4px}
+.note b{display:block;margin-bottom:4px}
+.act{display:flex;gap:12px;padding:0 36px}.act div{border-radius:4px;padding:10px 18px;font-weight:600}
+.a1{background:#0e5a6b;color:#fff}.a2{border:1px solid #0e5a6b;color:#0e5a6b}
+</style></head><body><div class="page">
+<div class="head"><b>Supplier Search</b><span>Verification report</span></div>
+<div class="q"><div class="in">metal casing in Vadodara</div><div>This city and nearby</div><div class="go">Search</div></div>
+<div class="sum"><div><small>Request</small><b>Metal casing</b></div><div><small>Location</small><b>Vadodara, Gujarat</b></div><div><small>Suppliers</small><b>6 found</b></div><div><small>Reported</small><b>4 Nov 2026</b></div></div>
+<h2>Recommended: Vala Industries (score 67 of 100)</h2>
+<table><tr><th>Check</th><th>Result</th><th>How it was checked</th><th>Flag</th></tr>
+<tr><td><b>ISO 14001</b></td><td>Claimed on website, no number</td><td>Certipedia: no match<br><small>NABCB: issuer not named</small></td><td><span class="fl cl">CLAIMED</span></td></tr>
+<tr><td><b>Location</b></td><td>Vadodara, in the requested city</td><td>Supplier website</td><td><span class="fl ok">CONFIRMED</span></td></tr>
+<tr><td><b>BIS licence</b></td><td>None stated</td><td>No public lookup</td><td><span class="fl na">MANUAL</span></td></tr>
+<tr><td><b>Capacity, price, lead time</b></td><td>Unknown</td><td>Only the supplier can say</td><td><span class="fl na">UNKNOWN</span></td></tr></table>
+<div class="note"><b>Interpretation</b>Vala Industries is the closest match and sits in Vadodara, but its one certificate is only claimed. Ask for the number and issuer in the quotation request.</div>
+<div class="act"><div class="a1">Copy quotation request</div><div class="a2">Compare with Vinrox and Labtech</div></div>
+</div></body></html>

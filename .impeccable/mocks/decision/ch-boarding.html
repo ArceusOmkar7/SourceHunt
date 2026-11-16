@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Gate Board sketch</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=B612:wght@400;700&family=B612+Mono:wght@400;700&display=swap">
+<style>
+*{box-sizing:border-box;margin:0}
+body{width:1440px;height:900px;overflow:hidden;background:#e4e4e0;color:#111;font:400 14px/1.45 B612,sans-serif}
+.bar{height:62px;background:#111;color:#fff;display:flex;align-items:center;gap:26px;padding:0 32px}
+.bar b{font:700 18px B612;letter-spacing:.14em;text-transform:uppercase}.q{flex:1;max-width:620px;background:#fff;color:#111;padding:9px 14px;font:400 14px "B612 Mono"}
+.bar .nv{display:flex;gap:22px;color:#bbb;font-size:13px}.nv .on{color:#fff;border-bottom:3px solid #ffb400;padding:4px 0}.bar .st{margin-left:auto;color:#bbb;font:400 12px "B612 Mono"}
+.wrap{display:grid;grid-template-columns:1fr 470px;gap:26px;padding:26px 32px}
+.board{background:#111;color:#f5f5f0;padding:0}
+.board h2{font:700 12px B612;letter-spacing:.18em;text-transform:uppercase;padding:12px 18px;border-bottom:2px solid #444;display:flex;justify-content:space-between;color:#aaa}
+.row{display:grid;grid-template-columns:54px 1fr 110px 190px 70px;align-items:center;padding:0 18px;height:66px;border-bottom:1px solid #2c2c2c;font:400 13px "B612 Mono"}
+.row.h{height:34px;color:#888;font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+.row b{font:700 19px B612;letter-spacing:.01em;display:block;text-transform:uppercase}.row small{color:#999;font:400 11.5px "B612 Mono"}
+.row .sc{font:700 24px "B612 Mono";text-align:right}.row .n{font:700 22px "B612 Mono";color:#888}
+.row.on{background:#1f1f1f;outline:2px solid #fff;outline-offset:-2px}
+.tag{display:inline-block;padding:2px 8px;font:700 11px "B612 Mono";letter-spacing:.06em;text-transform:uppercase;border:1px solid #888;color:#ddd}
+.tag.al{background:#ffb400;border-color:#ffb400;color:#111}.tag.ok{background:#fff;color:#111;border-color:#fff}
+.pass{background:#fff;border:2px solid #111;position:relative}
+.pass .hd{background:#111;color:#fff;padding:12px 20px;display:flex;justify-content:space-between;font:700 12px B612;letter-spacing:.18em;text-transform:uppercase}
+.seg{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px dashed #111}.seg>div{padding:12px 20px}.seg>div+div{border-left:1px dashed #111}
+.seg small{display:block;font:700 10.5px B612;letter-spacing:.16em;text-transform:uppercase;color:#666}.seg b{font:700 22px B612;line-height:1.2}
+.seg .w{grid-column:span 2}.seg .w b{font-size:30px;text-transform:uppercase}
+.stub{padding:14px 20px 18px;display:flex;justify-content:space-between;align-items:center;background:#f5f5f0}
+.code{height:48px;width:210px;background:repeating-linear-gradient(90deg,#111 0 2px,#f5f5f0 2px 4px,#111 4px 5px,#f5f5f0 5px 9px,#111 9px 12px,#f5f5f0 12px 14px)}
+.btn{background:#ffb400;border:2px solid #111;font:700 13px B612;letter-spacing:.1em;text-transform:uppercase;padding:10px 16px}
+.note{margin-top:14px;color:#555;font-size:12.5px}
+</style></head><body>
+<div class="bar"><b>Supplier Search</b><div class="q">metal casing in Vadodara</div><div class="nv"><span class="on">Search</span><span>Saved searches</span><span>Reference data</span></div><div class="st">MODEL ONLINE · NABL LIVE · CERTIPEDIA ON</div></div>
+<div class="wrap"><div><div class="board"><h2><span>Suppliers ranked by score</span><span>6 found · Vadodara</span></h2>
+<div class="row h"><span>Rank</span><span>Supplier</span><span>City</span><span>Certificates</span><span style="text-align:right">Score</span></div>
+<div class="row on"><span class="n">1</span><span><b>Vala Industries</b><small>valaindustries.com</small></span><span>Vadodara</span><span><span class="tag al">ISO 14001 claimed</span></span><span class="sc">67</span></div>
+<div class="row"><span class="n">2</span><span><b>Vinrox Technologies</b><small>vinrox.com</small></span><span>Vadodara</span><span><span class="tag">None found</span></span><span class="sc">60</span></div>
+<div class="row"><span class="n">3</span><span><b>Labtech System</b><small>labtechsystempvtltd.com</small></span><span>Vadodara</span><span><span class="tag ok">NABL verified</span></span><span class="sc">58</span></div>
+<div class="row"><span class="n">4</span><span><b>Shree Cast Engineering</b><small>shreecast.in</small></span><span>Makarpura</span><span><span class="tag">None found</span></span><span class="sc">52</span></div>
+<div class="row"><span class="n">5</span><span><b>Gujarat Sheet Metal Works</b><small>gsmw.in</small></span><span>Savli</span><span><span class="tag">None found</span></span><span class="sc">49</span></div></div>
+<p class="note">Amber marks a certificate that is claimed but not verified. Capacity, lead time and price are unknown until a supplier replies.</p></div>
+<div class="pass"><div class="hd"><span>Contact first</span><span>Request no. 14</span></div>
+<div class="seg"><div class="w"><small>Supplier</small><b>Vala Industries</b></div></div>
+<div class="seg"><div><small>Location</small><b>Vadodara</b></div><div><small>Score</small><b>67 / 100</b></div></div>
+<div class="seg"><div><small>Certificate</small><b>ISO 14001</b></div><div><small>Status</small><b style="background:#ffb400;padding:0 8px;display:inline-block">CLAIMED</b></div></div>
+<div class="seg"><div><small>Number</small><b>Not published</b></div><div><small>Issued by</small><b>Not named</b></div></div>
+<div class="seg"><div class="w"><small>Unknown until reply</small><b style="font-size:16px">Capacity · lead time · price</b></div></div>
+<div class="stub"><div class="code"></div><div class="btn">Copy quotation request</div></div></div></div>
+</body></html>

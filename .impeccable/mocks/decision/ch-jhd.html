@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Dense Modules sketch</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap">
+<style>
+*{box-sizing:border-box;margin:0}
+body{width:1440px;height:900px;overflow:hidden;background:#eceef0;color:#1a1d21;font:400 13px/1.45 "Noto Sans JP",sans-serif}
+.util{height:26px;background:#2b2f35;color:#c9ced4;font-size:11.5px;display:flex;gap:18px;align-items:center;padding:0 20px;justify-content:flex-end}
+.hd{height:64px;background:#fff;border-bottom:1px solid #c5cad0;display:flex;align-items:center;gap:22px;padding:0 20px}
+.logo{display:flex;align-items:center;gap:10px;font:700 19px "Noto Sans JP"}.logo b{background:#d4202b;color:#fff;padding:3px 7px;font-size:15px}
+.sb{display:flex;flex:1;max-width:900px;height:38px}.sb div{border:2px solid #d4202b;padding:7px 12px;background:#fff}
+.sb .sel{width:190px;border-right:0;color:#555}.sb .in{flex:1;font-size:14px}.sb .go{background:#d4202b;color:#fff;font-weight:700;border-left:0;width:110px;text-align:center}
+.nv{height:34px;background:#fff;border-bottom:2px solid #d4202b;display:flex;padding:0 20px;gap:2px}
+.nv a{padding:8px 18px;font-weight:700;font-size:12.5px;color:#444}.nv a.on{background:#d4202b;color:#fff}
+.wrap{display:grid;grid-template-columns:210px 1fr;gap:10px;padding:10px 20px}
+.m{background:#fff;border:1px solid #c5cad0;position:relative;padding:22px 12px 10px}
+.m>.t{position:absolute;left:-1px;top:-1px;background:#d4202b;color:#fff;font-weight:700;font-size:11.5px;padding:1px 10px 2px;letter-spacing:.04em}
+.rail .m{margin-bottom:10px}.rail p{padding:4px 0;border-bottom:1px dotted #c5cad0;font-size:12.5px}.rail small{color:#6a717a;display:block;font-size:11px}
+.rail label{display:block;padding:2px 0}.rail i{display:inline-block;width:11px;height:11px;border:1px solid #444;margin-right:6px;vertical-align:-1px}.rail i.on{background:#d4202b;border-color:#d4202b}
+.mo{display:grid;grid-template-columns:repeat(12,1fr);gap:10px;align-content:start}
+.s7{grid-column:span 7}.s5{grid-column:span 5}
+h2{font:700 21px/1.25 "Noto Sans JP"}.sub{color:#5b6269;font-size:12px}
+.chip{display:inline-block;border:1px solid #9aa2ab;padding:0 6px;font-size:11.5px;margin:3px 4px 0 0;background:#f4f5f7}.chip.v{background:#e3f4e8;border-color:#2d8a4e;color:#14532d}.chip.w{background:#fff4d6;border-color:#c9951a;color:#6b4300}
+.rec{display:grid;grid-template-columns:1fr 1fr;gap:14px}.rec p{font-size:12.5px}
+.btn{display:inline-block;background:#d4202b;color:#fff;font-weight:700;padding:7px 16px;margin:8px 8px 0 0}.btn.g{background:#fff;color:#d4202b;border:1px solid #d4202b;padding:6px 14px}
+.cnt{display:grid;grid-template-columns:1fr 1fr;gap:6px}.cnt div{border:1px solid #d9dde1;padding:6px 10px;background:#fafbfc}.cnt b{display:block;font-size:22px;color:#d4202b;line-height:1.1}.cnt span{font-size:11.5px;color:#5b6269}
+table{width:100%;border-collapse:collapse;font-size:12.5px}th{background:#f1f3f5;text-align:left;padding:3px 8px;border:1px solid #d9dde1;font-size:11.5px;color:#5b6269}
+td{padding:4px 8px;border:1px solid #e1e4e8}tr.sel td{background:#fff2f2}td.r{font-weight:700;color:#d4202b;font-size:15px}td.sc{font-weight:700;font-size:15px;text-align:right;color:#d4202b}
+.tabs{display:flex;gap:0;margin:-8px 0 8px;border-bottom:1px solid #c5cad0}.tabs span{padding:3px 12px;font-size:12px;font-weight:700;color:#555}.tabs .on{background:#fff;border:1px solid #c5cad0;border-bottom:1px solid #fff;margin-bottom:-1px;color:#d4202b}
+.kv{display:grid;grid-template-columns:90px 1fr;border-bottom:1px dotted #c5cad0;padding:3px 0}.kv span:first-child{color:#6a717a;font-size:12px}
+ul{list-style:none;padding:0}li{padding:3px 0 3px 12px;position:relative;font-size:12.5px;border-bottom:1px dotted #d9dde1}li:before{content:"";position:absolute;left:0;top:10px;width:5px;height:5px;background:#d4202b}
+</style></head><body>
+<div class="util"><span>Model online</span><span>NABL live</span><span>Certipedia on</span><span>IAF bulk match</span></div>
+<div class="hd"><div class="logo"><b>SS</b>Supplier Search</div><div class="sb"><div class="sel">This city and nearby only</div><div class="in">metal casing in Vadodara</div><div class="go">Search</div></div></div>
+<div class="nv"><a class="on">Search</a><a>Saved searches (14)</a><a>Reference data</a><a>IAF bulk check</a></div>
+<div class="wrap"><div class="rail">
+<div class="m"><span class="t">RECENT</span><p>metal casing in Vadodara<small>Today 14:52 · 6 suppliers</small></p><p>TMT bars in Rajkot<small>Today 16:38 · 2 suppliers</small></p><p>iron rods in Bharuch<small>3 Nov</small></p><p>steel rods in Vadodara<small>3 Nov</small></p></div>
+<div class="m"><span class="t">NARROW DOWN</span><label><i class="on"></i>All suppliers (6)</label><label><i></i>Verified (1)</label><label><i></i>Claimed only (1)</label><label><i></i>None found (4)</label></div>
+<div class="m"><span class="t">CHECKS</span><p>NABCB list<small>245 bodies · automatic</small></p><p>NABL<small>live check</small></p><p>BIS licences<small>manual</small></p></div></div>
+<div class="mo">
+<div class="m s7"><span class="t">RECOMMENDED: CONTACT FIRST</span><div class="rec"><div><h2>Vala Industries</h2><div class="sub">Vadodara, Gujarat · valaindustries.com · +91 98250 41177</div><span class="chip w">ISO 14001 · Claimed</span><span class="chip">BIS · none stated</span><div><span class="btn">Copy quotation request</span><span class="btn g">View details</span></div></div><p>Closest match for metal casing, located in Vadodara. Its one certificate is only claimed, not verified, so ask for the number and issuer when you send the request. Score 67 of 100.</p></div></div>
+<div class="m s5"><span class="t">THIS SEARCH</span><div class="cnt"><div><b>6</b><span>Suppliers ranked</span></div><div><b>1</b><span>Verified certificate</span></div><div><b>1</b><span>Claimed only</span></div><div><b>4</b><span>None found</span></div></div></div>
+<div class="m s7"><span class="t">RANKING BY SCORE</span><table><tr><th>#</th><th>Supplier</th><th>City</th><th>Certificates</th><th>Score</th></tr>
+<tr class="sel"><td class="r">1</td><td><b>Vala Industries</b></td><td>Vadodara</td><td><span class="chip w">ISO 14001 · Claimed</span></td><td class="sc">67</td></tr>
+<tr><td class="r">2</td><td><b>Vinrox Technologies Pvt Ltd</b></td><td>Vadodara</td><td class="sub">None found</td><td class="sc">60</td></tr>
+<tr><td class="r">3</td><td><b>Labtech System Pvt Ltd</b></td><td>Vadodara</td><td><span class="chip v">NABL · Verified</span></td><td class="sc">58</td></tr>
+<tr><td class="r">4</td><td><b>Shree Cast Engineering</b></td><td>Makarpura</td><td class="sub">None found</td><td class="sc">52</td></tr>
+<tr><td class="r">5</td><td><b>Gujarat Sheet Metal Works</b></td><td>Savli</td><td class="sub">None found</td><td class="sc">49</td></tr></table></div>
+<div class="m s5"><span class="t">CERTIFICATE MATRIX</span><table><tr><th></th><th>Vala</th><th>Vinrox</th><th>Labtech</th></tr><tr><td>ISO 9001</td><td>-</td><td>-</td><td>-</td></tr><tr><td>ISO 14001</td><td><span class="chip w">Claimed</span></td><td>-</td><td>-</td></tr><tr><td>NABL</td><td>-</td><td>-</td><td><span class="chip v">Verified</span></td></tr><tr><td>BIS licence</td><td>-</td><td>-</td><td>-</td></tr></table></div>
+<div class="m s7"><span class="t">SELECTED: VALA INDUSTRIES</span><div class="tabs"><span class="on">Certificates</span><span>Score</span><span>Quotation request</span><span>About</span></div>
+<div class="kv"><span>Standard</span><span><b>ISO 14001</b> <span class="chip w">Claimed</span></span></div><div class="kv"><span>Number</span><span>Not published</span></div><div class="kv"><span>Issued by</span><span>Not named</span></div><div class="kv"><span>Checked</span><span>4 Nov 2026 · Certipedia: no match</span></div></div>
+<div class="m s5"><span class="t">BEFORE YOU RELY ON THIS</span><ul><li>ISO 14001 is claimed on the website, not verified.</li><li>Capacity, lead time and price are unknown until the supplier replies.</li><li>BIS licences have no public lookup; check by hand.</li></ul></div>
+</div></div></body></html>
