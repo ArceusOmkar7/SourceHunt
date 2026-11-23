@@ -14,7 +14,7 @@ FACT_FIELDS = (
 )
 
 
-def upsert_supplier(ex: SupplierExtraction, url: str) -> int:
+def upsert_supplier(ex: SupplierExtraction, url: str, *, supply_figures: list[dict] | None = None) -> int:
     domain, ts = domain_of(url), now()
     name = (ex.company_name or domain).strip()
     with connect() as c:
@@ -40,13 +40,13 @@ def upsert_supplier(ex: SupplierExtraction, url: str) -> int:
         c.execute("DELETE FROM certifications WHERE supplier_id=? AND status IN ('claimed','unverifiable') "
                   "AND COALESCE(source_url, '') <> ?", (sid, REPLY_SOURCE))
 
-        def add_fact(field: str, value: str) -> None:
+        def add_fact(field: str, value: str, source_url: str = url) -> None:
             value = value.strip()
             if value:
                 c.execute(
                     "INSERT OR IGNORE INTO facts (supplier_id, field, value, tag, source, source_url, observed_at) "
                     "VALUES (?, ?, ?, 'claimed', 'website', ?, ?)",
-                    (sid, field, value, url, ts),
+                    (sid, field, value, source_url, ts),
                 )
 
         for field, attr in FACT_FIELDS:
@@ -54,6 +54,8 @@ def upsert_supplier(ex: SupplierExtraction, url: str) -> int:
                 add_fact(field, v)
         if ex.capacity_claim:
             add_fact("capacity", ex.capacity_claim)
+        for figure in supply_figures or []:
+            add_fact(f"supply_{figure['field']}", figure["value"], figure["url"])
         for cl in ex.certifications:
             c.execute(
                 "INSERT OR IGNORE INTO certifications "

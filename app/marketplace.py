@@ -10,6 +10,7 @@ from urllib.parse import urlparse
 from .exa_client import search
 from .models import OrderRequest
 from .orders import CITY_STATE
+from .supply import matching_listing
 from .text import domain_of, norm_name
 
 PLATFORMS = {"indiamart.com": "IndiaMART", "tradeindia.com": "TradeIndia",
@@ -77,9 +78,10 @@ def marketplace_leads(order: OrderRequest, limit: int = 8) -> list[dict]:
 
     def lookup(domain: str, term: str) -> list[dict]:
         try:
-            return search(f"site:{domain} {term} manufacturer {place} (ISO OR certified OR certification)".strip(), objective=(
+            return search(f"site:{domain} {term} manufacturer {place}".strip(), objective=(
                 f"Find named seller profiles or product listings on {domain} for {term} in {place or 'India'}. "
-                "Prefer results mentioning ISO certifications; exclude category lists."))
+                "Prioritize listings with published supply ability, minimum order, delivery time, or ISO certifications. "
+                "Exclude category lists."))
         except Exception:
             return []
 
@@ -101,6 +103,10 @@ def marketplace_leads(order: OrderRequest, limit: int = 8) -> list[dict]:
                 key = norm_name(name)
                 evidence = {"platform": PLATFORMS[domain], "url": h["url"],
                             "certification_hints": certification_hints(h.get("certification_excerpt", "") + " " + h.get("snippet", ""))}
+                path = urlparse(h["url"]).path
+                title = h.get("title", "").split("|", 1)[0].strip()
+                if re.search(r"\.(?:html?|php)$", path, re.I) and matching_listing(title, order.search_terms()):
+                    evidence["supply_figures"] = [{**f, "product": title[:160]} for f in h.get("supply_figures", [])]
                 if key in names:
                     if evidence not in names[key]["sources"]:
                         names[key]["sources"].append(evidence)

@@ -12,6 +12,7 @@ from ..marketplace import marketplace_leads, record_hints
 from ..models import OrderRequest
 from ..runs import load_meta, save_meta
 from ..text import norm_name
+from ..supply import company_supply
 from ..store import link_run, run_supplier_ids, upsert_supplier
 
 PROMPT = (
@@ -73,7 +74,7 @@ def _analyze(run_id: int, url: str, *, candidate_limit: int | None = None) -> st
         return "ERROR: could not extract facts from this page."
     if not ex.is_manufacturer:
         return "SKIPPED: not a manufacturer's own website."
-    sid = upsert_supplier(ex, url)
+    sid = upsert_supplier(ex, url, supply_figures=company_supply(text, url))
     record_hints(sid, load_meta(run_id).get("marketplace_leads", []))
     if not link_run(run_id, sid):
         return f"ALREADY ANALYSED: {ex.company_name}"

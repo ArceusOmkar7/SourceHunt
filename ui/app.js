@@ -766,6 +766,7 @@
           metric("Match score", `${supplier.score} / 100`), metric("Location", LOCATION_TEXT[supplier.breakdown?.location?.status] || supplier.city || "Unknown"),
           metric("Certificates", `${verified} verified · ${certificates.length} listed`)),
         products.length || materials.length ? el("p", { class: "supplier-capabilities" }, products.slice(0,2).join(" · "), products.length && materials.length ? " · " : "", materials.slice(0,2).join(" · ")) : null,
+        publishedSupply(supplier),
         el("div", { class: "supplier-card-footer" }, el("button", { class: "profile-link", type: "button", onclick: () => select(supplier.supplier_id,true) }, "View certificates & profile", icon("arrow")), contactActions(supplier))));
     }
     const pagination = $("#supplier-pagination");
@@ -774,6 +775,23 @@
       el("nav", { "aria-label": "Supplier pages" }, el("button", { type:"button", disabled:state.cardPage === 1, "aria-label":"Previous page", onclick:()=>goto(state.cardPage-1) }, "Previous"),
         Array.from({length:pages},(_,i)=>el("button", {type:"button", "aria-label":`Page ${i+1}`, "aria-current":state.cardPage===i+1 ? "page" : null, onclick:()=>goto(i+1)},i+1)),
         el("button", {type:"button",disabled:state.cardPage===pages,"aria-label":"Next page",onclick:()=>goto(state.cardPage+1)},"Next")));
+  }
+
+  function publishedSupply(supplier) {
+    const labels = { capacity: "Production capacity", supply_rate: "Supply rate",
+      minimum_order: "Minimum order", lead_time: "Lead time" };
+    const figures = (supplier.supply_figures || []).filter((item) => labels[item.field] && safeHref(item.url));
+    const first = Object.keys(labels).map((field) => figures.find((item) => item.field === field)).filter(Boolean);
+    const extra = figures.filter((item) => !first.includes(item));
+    const entries = (items) => el("dl", { class: "supply-grid" }, items.map((item) =>
+      el("div", {}, el("dt", {}, labels[item.field]), el("dd", {},
+        el("strong", {}, item.value),
+        item.product ? el("span", { class: "supply-product" }, item.product) : null,
+        el("a", { href: safeHref(item.url), target: "_blank", rel: "noopener noreferrer" }, item.source, " ", icon("external"))))));
+    return el("section", { class: "published-supply", "aria-label": "Published supply details" },
+      el("h3", {}, "Published supply details"),
+      first.length ? entries(first) : el("p", { class: "fine" }, "No supply figures found in the sources checked."),
+      extra.length ? el("details", {}, el("summary", {}, "More published figures"), entries(extra)) : null);
   }
 
   function renderLegend() {

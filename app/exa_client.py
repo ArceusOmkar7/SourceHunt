@@ -74,6 +74,8 @@ def _call_tool(name: str, args: dict, attempts: int = 2) -> str:
 
 
 def parse_search(text: str) -> list[dict]:
+    from .supply import extract_supply
+
     out = []
     for block in re.split(r"(?m)^Title: ", text)[1:]:
         title, _, rest = block.partition("\n")
@@ -87,7 +89,8 @@ def parse_search(text: str) -> list[dict]:
         cert_lines = [line.strip() for line in highlights.splitlines()
                       if re.search(r"\bISO\s*(?:9001|14001|45001|50001|27001|13485|22000)\b", line, re.I)]
         out.append({"title": title.strip(), "url": m.group(1).rstrip(",;"), "snippet": snippet[:300],
-                    "certification_excerpt": " ".join(cert_lines)[:1500]})
+                    "certification_excerpt": " ".join(cert_lines)[:1500],
+                    "supply_figures": extract_supply(highlights[:12000])})
     return out
 
 
