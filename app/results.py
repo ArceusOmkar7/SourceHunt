@@ -1,5 +1,6 @@
 import json
 
+from .config import settings
 from .db import connect
 from .runs import events, get_run, load_meta
 from .store import get_supplier
@@ -52,7 +53,7 @@ def build_results(run_id: int) -> dict | None:
         "required_certifications": meta.get("required", []),
         "qco_matches": meta.get("qco", []),
         "recommendation": meta.get("recommendation"),
-        "suppliers": ranked,
+        "suppliers": ranked[:settings.max_suppliers_per_run],
         "excluded_by_location": len(suppliers) - len(ranked),
         "events": events(run_id),
         "marketplace_leads": meta.get("marketplace_leads", []),

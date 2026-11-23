@@ -46,7 +46,7 @@ class Settings(BaseSettings):
     db_path: Path = ROOT / "data" / "suppliersearch.db"
 
     marketplace_leads: bool = True  # IndiaMART storefront names found by web search; nothing is read from it
-    max_suppliers_per_run: int = 6
+    max_suppliers_per_run: int = 10
     adaptive_search_enabled: bool = True
     adaptive_min_suppliers: int = 3
     adaptive_max_queries: int = 4

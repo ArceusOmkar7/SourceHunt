@@ -48,6 +48,21 @@ def test_recovers_even_when_initial_candidate_limit_was_filled_by_wrong_city(mon
     assert load_meta(run)["order"]["location_mode"] == "strict"
 
 
+def test_results_cap_ranked_suppliers_and_count_location_exclusions_separately(monkeypatch):
+    from app.ranking import rank_run
+
+    monkeypatch.setattr(settings, "max_suppliers_per_run", 10)
+    run = new_run()
+    for i in range(12):
+        seed(run, f"local{i}")
+    seed(run, "outside", city="Surat")
+    rank_run(run, ORDER, [])
+
+    results = build_results(run)
+    assert [supplier["rank"] for supplier in results["suppliers"]] == list(range(1, 11))
+    assert results["excluded_by_location"] == 1
+
+
 def test_weak_product_matches_trigger_recovery_not_just_raw_count(monkeypatch):
     run = new_run()
     for name in ("one", "two", "three"): seed(run, name, products=["leather handbags"])
