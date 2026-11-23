@@ -47,6 +47,10 @@ class Settings(BaseSettings):
 
     marketplace_leads: bool = True  # IndiaMART storefront names found by web search; nothing is read from it
     max_suppliers_per_run: int = 6
+    adaptive_search_enabled: bool = True
+    adaptive_min_suppliers: int = 3
+    adaptive_max_queries: int = 4
+    adaptive_max_pages: int = 8
     verify_top_k: int = 3
     page_cache_days: int = 7
     page_max_chars: int = 12000

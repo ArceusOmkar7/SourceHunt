@@ -1,4 +1,5 @@
 import os
+import json
 import tempfile
 from contextlib import asynccontextmanager
 from typing import Literal
@@ -11,12 +12,12 @@ from pydantic import BaseModel, Field
 from . import leads, qco, registry
 from .agents.graph import refinalize, run_pipeline
 from .config import ROOT, settings
-from .db import init_db
+from .db import connect, init_db, now
 from .iaf import IAFClient
 from .iaf_bulk import apply_export, export_companies
 from .iaf_browser import worker as iaf_browser, apply_result as apply_browser_result
 from .llm import llm_status, model_name, use_openai
-from .models import RunRequest
+from .models import OrderRequest, RunRequest
 from .orders import clarifying_question, parse_order
 from .results import build_results
 from .runs import create_run, events, fail_stale_runs, get_run, list_runs
@@ -102,6 +103,56 @@ def run_results(run_id: int) -> dict:
     if not res:
         raise HTTPException(404, "unknown run")
     return res
+
+
+class LocationDecision(BaseModel):
+    approved: bool = Field(description="Explicit user choice: search across India, or keep the current area.")
+
+
+@app.post("/runs/{run_id}/location-decision")
+def location_decision(run_id: int, body: LocationDecision, background: BackgroundTasks) -> dict:
+    """Only an explicit approval can launch a new run with broader geography."""
+    child_id = None
+    with connect() as c:
+        # Atomic across processes: repeated clicks cannot create multiple broader searches.
+        c.execute("BEGIN IMMEDIATE")
+        row = c.execute("SELECT * FROM runs WHERE id=?", (run_id,)).fetchone()
+        if not row:
+            raise HTTPException(404, "unknown run")
+        if row["status"] != "done":
+            raise HTTPException(409, "Wait for the current search to finish")
+        meta = json.loads(row["order_json"] or "{}")
+        report = meta.get("adaptive_search") or {}
+        offer = report.get("expansion_offer")
+        if not offer:
+            raise HTTPException(409, "This search has no location-expansion request")
+        if offer["status"] == "approved":
+            if not body.approved:
+                raise HTTPException(409, "A wider search was already approved")
+            return {"type": "started", "run_id": offer["run_id"]}
+        if offer["status"] == "declined":
+            if body.approved:
+                raise HTTPException(409, "Start a new search to change this location decision")
+            return {"type": "kept_location", "run_id": run_id}
+        if offer["status"] != "pending" or offer.get("scope") != "india":
+            raise HTTPException(409, "No pending location-expansion request")
+        if body.approved:
+            order = OrderRequest(**meta["order"])
+            if order.location_mode != "strict" or not order.city:
+                raise HTTPException(409, "The original search is not restricted to a city")
+            order = order.model_copy(update={"location_mode": "rank"})
+            child_meta = {"order": order.model_dump(), "location_expansion": {
+                "parent_run_id": run_id, "approved_at": now(), "scope": "india"}}
+            child_id = c.execute("INSERT INTO runs (order_text, order_json, status, created_at) VALUES (?, ?, 'queued', ?)",
+                (f"{order.product} across India (preferred city: {order.city})", json.dumps(child_meta), now())).lastrowid
+            offer.update(status="approved", run_id=child_id, decided_at=now())
+        else:
+            offer.update(status="declined", decided_at=now())
+        c.execute("UPDATE runs SET order_json=? WHERE id=?", (json.dumps(meta), run_id))
+    if child_id:
+        background.add_task(run_pipeline, child_id)
+        return {"type": "started", "run_id": child_id}
+    return {"type": "kept_location", "run_id": run_id}
 
 
 @app.get("/suppliers/{supplier_id}")

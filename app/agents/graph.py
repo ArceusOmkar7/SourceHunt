@@ -14,6 +14,7 @@ from ..rfq import draft_rfq
 from ..runs import get_run, load_meta, save_meta, set_status
 from .certification import run_certification
 from .discovery import run_discovery
+from .adaptive import run_adaptive
 
 
 class RunState(TypedDict, total=False):
@@ -56,6 +57,11 @@ def qco_node(state: RunState) -> dict:
 def discover_node(state: RunState) -> dict:
     run_discovery(state["run_id"], _order(state))
     return {}
+
+
+def adaptive_node(state: RunState) -> dict:
+    run_adaptive(state["run_id"], _order(state))
+    return {"order": load_meta(state["run_id"]).get("order", state["order"])}
 
 
 def prelim_rank_node(state: RunState) -> dict:
@@ -104,11 +110,12 @@ def refinalize(run_id: int) -> None:
 def build_graph():
     g = StateGraph(RunState)
     for name, fn in (("parse", parse_node), ("qco", qco_node), ("discover", discover_node),
+                     ("adaptive", adaptive_node),
                      ("prelim_rank", prelim_rank_node), ("certify", certify_node),
                      ("finalize", finalize_node)):
         g.add_node(name, fn)
     g.add_edge(START, "parse")
-    for a, b in (("parse", "qco"), ("qco", "discover"), ("discover", "prelim_rank"),
+    for a, b in (("parse", "qco"), ("qco", "discover"), ("discover", "adaptive"), ("adaptive", "prelim_rank"),
                  ("prelim_rank", "certify"), ("certify", "finalize")):
         g.add_edge(a, b)
     g.add_edge("finalize", END)

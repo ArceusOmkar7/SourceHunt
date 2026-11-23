@@ -388,6 +388,11 @@ th.col-score { text-align: right; }
 
 
 /* Reference-led supplier discovery: compact search, evidence cards, right map. */
+.adaptive-recovery {margin:16px 0 20px;padding:18px;background:#edf3ff;border:1px solid #ccd9ee;border-radius:10px;display:grid;gap:12px;}
+.adaptive-recovery h3 {font-size:14px;margin-bottom:5px;}
+.adaptive-recovery p {font-size:12px;line-height:1.6;color:var(--ink-2);}
+.adaptive-recovery .expansion-question {margin-top:8px;color:var(--ink);}
+.adaptive-actions {display:flex;gap:8px;flex-wrap:wrap;}
 :root { --navy:#0755df; --navy-deep:#0643b0; --amber:#0755df; --amber-deep:#0643b0; --ground:#f6f8ff; --panel-2:#f0f4ff; --line:#e0e7f5; --line-2:#edf1f9; --ink:#142440; --ink-2:#5b6b84; --field:#ccd7ee; --select:#edf3ff; --info:#eaf1ff; --info-ink:#244d88; --neutral:#edf2fa; --neutral-ink:#42546f; }
 ::selection {background:#d8e5ff;color:#142440;}
 .sidebar {position:relative;inset:auto;width:100%;height:76px;display:flex;flex-direction:row;align-items:center;justify-content:space-between;padding:0 max(28px,calc((100vw - 1280px)/2));border:0;border-bottom:1px solid var(--line);background:#fff;gap:28px;}

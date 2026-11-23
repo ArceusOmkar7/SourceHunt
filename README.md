@@ -59,6 +59,11 @@ IndiaMART.
 
 ## How it works
 
+Adaptive search now checks shortlist quality after discovery. Weak results trigger
+bounded retries with alternative product terminology and different search
+strategies in the requested area. If results remain weak, the UI asks before
+starting a separate search across India. See [docs/ADAPTIVE_SEARCH.md](docs/ADAPTIVE_SEARCH.md).
+
 ```
 request ──► read the order (LLM) ──► QCO check ──► Discovery agent ──► location filter + first rank
                                                    (Exa search,               │

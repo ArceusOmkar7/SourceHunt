@@ -42,6 +42,7 @@ def build_results(run_id: int) -> dict | None:
         "excluded_by_location": len(suppliers) - len(ranked),
         "events": events(run_id),
         "marketplace_leads": meta.get("marketplace_leads", []),
+        "adaptive_search": meta.get("adaptive_search"),
     }
 
 

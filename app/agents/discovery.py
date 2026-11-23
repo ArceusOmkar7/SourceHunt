@@ -28,7 +28,10 @@ def order_brief(order: OrderRequest) -> str:
     if order.product_terms:
         parts.append(f"Other names: {', '.join(order.product_terms)}.")
     if order.city or order.state:
-        parts.append(f"Location: {', '.join(x for x in (order.city, order.state) if x)}.")
+        if order.location_mode == "strict":
+            parts.append(f"Location: {', '.join(x for x in (order.city, order.state) if x)}.")
+        else:
+            parts.append(f"Location: across India; {order.city or order.state} is a ranking preference, not a search restriction.")
     for label, v in (("Material", order.material), ("Process", order.process), ("Notes", order.notes)):
         if v:
             parts.append(f"{label}: {v}.")
@@ -52,10 +55,10 @@ def _search(query: str) -> str:
     return "\n".join(f"{i}. {r['title']} | {r['url']} | {r['snippet'][:150]}" for i, r in enumerate(results, 1))
 
 
-def _analyze(run_id: int, url: str) -> str:
+def _analyze(run_id: int, url: str, *, candidate_limit: int | None = None) -> str:
     if is_blocked(url):
         return "SKIPPED: marketplace and directory pages are not read."
-    if len(run_supplier_ids(run_id)) >= settings.max_suppliers_per_run:
+    if len(run_supplier_ids(run_id)) >= (candidate_limit if candidate_limit is not None else settings.max_suppliers_per_run):
         return "LIMIT REACHED: enough suppliers found. Stop and give your final answer."
     try:
         text = read_page(url)
@@ -130,7 +133,7 @@ def _lead_urls(order: OrderRequest, extra: list[dict] = (), limit_searches: int 
 
 
 def fallback_discovery(run_id: int, order: OrderRequest) -> None:
-    place = " ".join(x for x in (order.city, order.state) if x)
+    place = " ".join(x for x in (order.city, order.state) if x) if order.location_mode == "strict" else "India"
     for term in order.search_terms()[:3]:
         try:
             results = _search_raw(f"{term} manufacturer {place}".strip())
@@ -147,7 +150,12 @@ def fallback_discovery(run_id: int, order: OrderRequest) -> None:
 
 
 def run_discovery(run_id: int, order: OrderRequest) -> None:
-    named = marketplace_leads(order) if settings.marketplace_leads else []
+    if order.location_mode != "strict":
+        # Explicitly broader runs must actually query the broader area, not just
+        # relax filtering on results from the same city queries.
+        fallback_discovery(run_id, order)
+    marketplace_order = order if order.location_mode == "strict" else order.model_copy(update={"city": None, "state": None})
+    named = marketplace_leads(marketplace_order) if settings.marketplace_leads else []
     save_meta(run_id, marketplace_leads=named)
     if named:
         platforms = sorted({s["platform"] for lead in named for s in lead.get("sources", [])})

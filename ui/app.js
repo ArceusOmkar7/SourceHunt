@@ -90,7 +90,7 @@
 
   const STEPS = [
     { id: "understand", title: "Understand the request", nodes: ["parse", "qco"] },
-    { id: "discover", title: "Find and read supplier websites", nodes: ["discovery"] },
+    { id: "discover", title: "Find and adapt the supplier search", nodes: ["discovery", "adaptive"] },
     { id: "certs", title: "Check certificates", nodes: ["rank", "certification"] },
     { id: "recommend", title: "Rank and recommend", nodes: ["recommend"] },
   ];
@@ -380,7 +380,7 @@
     if (!run) { view.append(el("p", { class: "progress-note" }, "Loading…")); return; }
     if (run.status === "failed") view.append(renderFailure(run));
     if (state.results) {
-      view.append(renderTiles(state.results), renderLayout(state.results));
+      view.append(renderAdaptive(state.results), renderTiles(state.results), renderLayout(state.results));
     } else if (run.status !== "failed") {
       view.append(renderProgress(run));
     }
@@ -389,6 +389,36 @@
   }
 
   /* start view: what each check can prove */
+  function renderAdaptive(results) {
+    const report = results.adaptive_search;
+    if (!report || ["disabled", "sufficient"].includes(report.outcome)) return document.createDocumentFragment();
+    const offer = report.expansion_offer;
+    const note = el("p", { class:"fine", role:"status", "aria-live":"polite" });
+    const title = report.outcome === "recovered" ? "Adaptive search improved your shortlist" : "Adaptive search completed";
+    const count = report.after.relevant;
+    const summary = report.outcome === "unavailable" ? "The search provider was unavailable during recovery. Your existing shortlist and requested location were retained." : `Found ${count} relevant supplier${count === 1 ? "" : "s"} after ${report.attempts.length} additional searches. The requested location was kept unchanged.`;
+    const buttons = [];
+    async function decide(approved) {
+      buttons.forEach((b)=>{b.disabled=true;});
+      note.textContent = approved ? "Starting a separate search across India…" : "Keeping your requested area…";
+      try {
+        const result = await api(`/runs/${results.run.id}/location-decision`, { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({approved}) });
+        if (result.type === "started") location.hash = `#run=${result.run_id}`;
+        else await reloadResults();
+      } catch(error) { note.textContent=error.message; buttons.forEach((b)=>{b.disabled=false;}); }
+    }
+    if (offer?.status === "pending") {
+      buttons.push(el("button",{type:"button",class:"btn btn-primary btn-small",onclick:()=>decide(true)},"Search across India"),
+        el("button",{type:"button",class:"btn btn-small",onclick:()=>decide(false)},"Keep current area"));
+    }
+    return el("section", {class:"adaptive-recovery", "aria-label":"Adaptive search summary"},
+      el("div",{},el("h3",{},title),el("p",{},summary),
+        offer?.status === "pending" ? el("p",{class:"expansion-question"},offer.message) : null,
+        offer?.status === "declined" ? el("p",{class:"fine"},"You chose to keep the current area.") : null,
+        offer?.status === "approved" ? el("a",{href:`#run=${offer.run_id}`,class:"text-link"},"Open the approved wider search",icon("arrow")) : null),
+      buttons.length ? el("div",{class:"adaptive-actions"},buttons) : null,note);
+  }
+
   function renderStart() {
     const recent = state.runs.slice(0, 5);
     return el("section", { class: "start", "aria-label": "Start discovering suppliers" },
@@ -694,7 +724,7 @@
       [["score", "Best match"], ["verified", "Verified certificates first"], ["name", "Company name"]].map(([value, label]) => el("option", { value, selected: (state.cardSort || "score") === value }, label)));
     const place = [r.order?.city, r.order?.state].filter(Boolean).join(", ");
     const wrap = el("section", { class: "supplier-results", "aria-labelledby": "list-title" },
-      el("div", { class: "results-toolbar" }, el("div", {}, el("h2", { id: "list-title" }, `${r.suppliers.length} supplier${r.suppliers.length === 1 ? "" : "s"} found`), el("p", {}, place ? `In and around ${place}` : "Matching your search")),
+      el("div", { class: "results-toolbar" }, el("div", {}, el("h2", { id: "list-title" }, `${r.suppliers.length} supplier${r.suppliers.length === 1 ? "" : "s"} found`), el("p", {}, r.order?.location_mode !== "strict" ? `Across India${place ? ` · preference: ${place}` : ""}` : place ? `In and around ${place}` : "Matching your search")),
         el("label", { class: "sort-control" }, "Sort by", sort)),
       el("div", { id: "rows", class: "supplier-cards", "aria-label": "Supplier results" }),
       el("div", { id: "supplier-pagination", class: "supplier-pagination" }), renderLegend());
